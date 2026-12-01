@@ -1,0 +1,2 @@
+[console_scripts]
+frib-start = frib_ds.launcher:main
