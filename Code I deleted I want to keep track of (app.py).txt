@@ -1,0 +1,54 @@
+Adding widgets but it causes errors that I need AI to debug so I commented it out
+
+    """""
+    add_col, explore_col, ask_col, search_col, review_col = st.columns(5, gap="medium")
+    for column, key, tint, symbol, title, detail, label, callback, arguments in [
+        (add_col, "task_import", "teal", "↑", "Add a file", "Upload measurements, logs or notes. Preview your file before saving it.", "Add data →", navigate_data, ("Import data",)),
+        (explore_col, "task_explore", "peach", "∿", "Explore an event", "See the patterns in your data and understand what changed.", "Explore results →", navigate_to, ("🔎 Investigate Event",)),
+        (ask_col, "task_ask", "lavender", "✧", "Ask a question", "Find guidance in approved documents, with sources you can check.", "Ask a question →", navigate_to, ("💬 Ask Assistant",)),
+        (search_col, "task_search", "red", "?", "Search workspace", "Find data, documents, or something you learned.", "Search workspace →", navigate_to, ("📁 Files & Documents"))
+        (review_col, "task_review", "red", "?", "Review Results", "Read the evidence, check the draft, and record your decision.", "Review Results →", navigate_to, ("✅ Review Results"))
+
+
+    ]:
+        with column, st.container(border=True, key=key):
+            st.markdown(f'<div class="task-card {tint}"><span class="task-symbol">{symbol}</span><h3>{title}</h3><p>{detail}</p></div>', unsafe_allow_html=True)
+            st.button(label, key={"task_import": "home_add_data", "task_explore": "home_explore", "task_ask": "home_ask", "task_search": "home_search"}[key], width="stretch", on_click=callback, args=arguments)
+    """
+
+
+    with st.container(key="panel_workspace_search"):
+        query = st.text_input("Search your workspace", placeholder="Find data, documents or something you learned…", key="home_search_2", help="Searches the latest 100 records in each collection. Document contents can be searched through Ask a question.")
+        if query.strip():
+            matches = workspace_matches(loaded, query)
+            st.caption(f"{len(matches)} matches in the loaded collections")
+            for name, error in load_errors.items():
+                st.warning(f"{name.title()} could not be searched: {error}")
+            if not matches:
+                empty_state("Nothing found yet", "Try a name, event ID, topic or document title.")
+            for kind, row in matches[:12]:
+                left, right = st.columns([5, 1], vertical_alignment="center")
+                if kind == "events":
+                    title = row.get("dataset_name") or row["event_id"]
+                    detail, callback, identifier = "Data · " + DOMAIN_LABELS.get(row.get("domain"), "General evidence"), navigate_event, row["event_id"]
+                    key_kind = "event"
+                elif kind == "documents":
+                    title = row.get("title") or row.get("filename") or row["document_id"]
+                    detail = "Document · " + ("Approved reference" if row.get("approved") else "Reference only")
+                    callback, identifier, key_kind = navigate_document, row["document_id"], "doc"
+                else:
+                    title = row.get("draft", {}).get("summary") or row.get("event_id") or "Reviewed knowledge"
+                    detail, callback, identifier, key_kind = "Knowledge · Human reviewed", navigate_knowledge, row["knowledge_id"], "knowledge"
+                with left:
+                    info_card(title, detail, symbol="↗")
+                right.button("Open", key=f"home_search_2_{key_kind}_{identifier}", width="stretch", on_click=callback, args=(identifier,))
+            if len(matches) > 12:
+                st.caption("Showing the first 12 matches. Refine your search for more specific results.")
+
+
+Things I want to do but am struggling while on this plane:
+
+Fix sidebar (add home with sub categories)
+fix color of widgets
+
+have 5 widgets that actually work
