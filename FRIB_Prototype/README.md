@@ -1,30 +1,16 @@
-# Current FRIB project — Mac-ready update
+# Final_Team2_FRIB
 
-**[Download FRIBCURRENTPROJECT.zip](FRIBCURRENTPROJECT.zip)** using the download button or **View raw**, then extract the entire ZIP.
+[Download the current project](Final_Team2_FRIB.zip), extract the entire ZIP, open Final_Team2_FRIB, then double-click **START_FRIB.command** on macOS. On Windows use START_FRIB.cmd.
 
-## Start on macOS
+Current original desktop project with the integrated Home workspace, collapsible Home navigation (up/down arrows), readable white active sidebar text, and bottom navigation Home -> 1 -> 2 -> 3 -> 4 -> 5 -> Knowledge library. Knowledge library ends the bottom pipeline. Existing Overview routes migrate to Home while preserving the selected task.
 
-1. Open the extracted `Ayman_Current_Project` folder.
-2. Double-click **START_AYMAN.command**.
-3. Keep the startup window open while using the app. It prepares missing dependencies, starts the local services, and opens the workspace.
+Five targeted Home/navigation regression tests passed. Browser checks verified menu collapse/expand and white selected text. These are current targeted results, not a claim that the entire historical test suite was rerun. Older verification documents retain their original dates.
 
-The launcher finds the source relative to itself. Keep the extracted folder together. A supported 64-bit Python 3.11–3.13 installation is required. First setup may download missing packages or models; later launches reuse the private runtime and permanent per-user AI cache.
+On macOS, extract the whole ZIP and double-click START_FRIB.command inside Final_Team2_FRIB. Python 3.11-3.13 is supported by the launcher. First-time dependency/model setup may need internet; installed local models are reused. The phone source lives in FRIB_Decision_Support/mobile; see its INSTALL_PHONE.md and README.md. Build phone assets with its pinned package manager before use. Phone model weights and generated native web assets are excluded. The latest iPhone engine-startup repair still requires physical-device verification; no universal iOS support is claimed.
 
-## What is included
+Saved user data, credentials, installed environments, caches, and AI weights are excluded. Local original and Leah projects and the separately installed phone app were not replaced by packaging.
 
-This complete source package updates Ayman's `aymanfull-zip` project for macOS and publishes the checked copy on `hithesh-version`. It includes configurable real AI and semantic embeddings, model management, the Data Quality Agent, evidence import and analysis, cited guidance, human review, the knowledge library, interactive UI, synthetic test inputs, and procedures.
 
-The Mac update removes forced model overrides and canned real-AI draft substitutions, fixes first-install dependency validation and upgrade registration for psutil, and fixes duplicate citation controls in the knowledge view. It also supplies a portable one-click Mac launcher and configurable AI context/output budgets.
+Archive: 543 files, 3,765,546 bytes. SHA-256: `b0c332645b541b05ea31f150c27ccff95f2d13ed2fb6474027d8f3a4b081ad4b`. CRC, internal checksums and executable Mac launchers verified.
 
-**Verification on November 13, 2026:** 1,463 tests passed, 7 skipped. Real Qwen inference and SentenceTransformers retrieval produced a cited answer and a `configured_llm` draft using disposable fictional RF data. The existing AI model cache was reused.
-
-Read `READ_ME_FIRST.md` and `LOCAL_CHECK_REPORT.md` inside the extracted folder for setup and verification details. The full application source is in `CAPSTONE-MSU-DATA-aymanfull-zip/FRIB_Final_Project/FRIB_Decision_Support`.
-
-## Archive verification
-
-- 414 archive members; 3,476,887 bytes.
-- SHA256: `ac1118bde9d159d2b6ce71f6020b91dd0894bca24a9f0233b4e96413093b2c7a`.
-- ZIP integrity, all three internal checksum manifests, and executable Mac launcher permissions were verified.
-- Installed environments, model weights, credentials, and saved runtime data are excluded.
-
-One current project ZIP is kept in this folder. Previous downloads remain available through Git history.
+This is the single current download in FRIB_Prototype on hithesh-version; previous packages remain in Git history.

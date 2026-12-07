@@ -1,0 +1,11 @@
+{
+  "name": "Final_Team2_FRIB",
+  "bytes": 3765546,
+  "files": 543,
+  "sha256": "b0c332645b541b05ea31f150c27ccff95f2d13ed2fb6474027d8f3a4b081ad4b",
+  "phone_source_files": 135,
+  "zip_crc_and_manifests": "passed",
+  "saved_user_data_included": false,
+  "model_weights_included": false,
+  "current_targeted_tests_passed": 5
+}
