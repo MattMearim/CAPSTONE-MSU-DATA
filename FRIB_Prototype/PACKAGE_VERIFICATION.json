@@ -1,11 +1,25 @@
 {
-  "name": "Final_Team2_FRIB",
-  "bytes": 3765546,
-  "files": 543,
-  "sha256": "b0c332645b541b05ea31f150c27ccff95f2d13ed2fb6474027d8f3a4b081ad4b",
-  "phone_source_files": 135,
-  "zip_crc_and_manifests": "passed",
-  "saved_user_data_included": false,
-  "model_weights_included": false,
-  "current_targeted_tests_passed": 5
+  "name": "FINALIZED_FRIB_TEAM2",
+  "snapshot_date": "2026-12-09",
+  "source": "Ayman_Delivery_Charts_2026-12-08/FRIB_Delivery/FRIB_Decision_Support",
+  "original_seed_commit": "0d985f88eb7ab340a2e04b47313563a720d95c8f",
+  "files": 708,
+  "bytes": 15898036,
+  "sha256": "12bd830671c41c1674cb3d908a3f013818aefa87eb62991e8b9f7ab0a9caed5a",
+  "crc": "passed",
+  "internal_checksums": "passed",
+  "python_syntax": "passed",
+  "mac_launcher_executable": "passed",
+  "phone_code_included": false,
+  "runtime_and_personal_workspace_included": false,
+  "original_seed_workspace": {
+    "events": 45,
+    "documents": 200,
+    "approved_documents": 0,
+    "knowledge": 0,
+    "analyses": 45,
+    "pending_reviews": 0
+  },
+  "desktop_regression_tests": 322,
+  "complete_one_gib_ingestion_stress_test": false
 }
