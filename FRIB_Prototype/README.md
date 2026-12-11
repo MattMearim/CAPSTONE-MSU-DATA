@@ -1,5 +1,7 @@
 # FINALIZED_FRIB_TEAM2
 
+updated version - [FINALIZED_FRIB_Team2.zip](https://github.com/user-attachments/files/36221220/FINALIZED_FRIB_Team2.zip)
+
 [Download FINALIZED_FRIB_TEAM2.zip](FINALIZED_FRIB_TEAM2.zip). Extract it and open **START_FRIB.command** on macOS or **Start FRIB on Windows.cmd** on Windows.
 
 Desktop release snapshot — December 9, 2026, saved before the current phone/Bluetooth work.
